@@ -7,7 +7,7 @@ import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 public class HandDataSet{
     ArrayList<Photo> photos = new ArrayList<Photo>();
-    public static int MaxCount = 1000;
+    public static int MaxCount = 2000;
     public HandDataSet(){
 
     }
@@ -60,5 +60,8 @@ public class HandDataSet{
             left++;
         }
         return ans;
+    }
+    public Photo getRandomPhoto(){
+        return photos.get((int)(Math.random()*photos.size()));
     }
 }
