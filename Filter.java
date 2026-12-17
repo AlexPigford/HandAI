@@ -1,6 +1,7 @@
 public class Filter{
     int channels, size;
     double[][][] weights;
+    
     double bias;
     public Filter(int channels, int size){
         this.channels = channels;
@@ -15,7 +16,7 @@ public class Filter{
         }
         bias=Math.random()-.5;
     }
-
+    
     public double calculate(int x, int y, double[][][] nums){
         double sum = 0;
         for(int g = 0;g<channels;g++){
@@ -26,7 +27,18 @@ public class Filter{
             }
         }
         sum+=bias;
-        return ReLU(sum);
+        return sum;
+    }
+    
+    public void update(double[][][] gradients, double biasGradient, double rate){
+        bias -= biasGradient*rate;
+        for(int g = 0;g<gradients.length;g++){
+            for(int i = 0;i<gradients[0].length;i++){
+                for(int j = 0;j<gradients[0][0].length;j++){
+                    weights[g][i][j] -= rate*gradients[g][i][j];
+                }
+            }
+        }
     }
     
     public double ReLU(double num){

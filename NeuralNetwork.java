@@ -30,6 +30,41 @@ public class NeuralNetwork{
         return n;
     }
 
+    public double[] calculateInputGradients(double[] input, double[] ans){
+        calculate(input);
+        int last = layer.length - 1;
+        for(int i = 0; i < deltas[last].length; i++){
+            double a = outputs[last][i];
+            int slot = i / 5;
+            if(i % 5 == 0 || ans[slot * 5] > .5){
+                deltas[last][i] = calcD(a, ans[i]);
+            }
+            else{
+                deltas[last][i] = 0;
+            }
+        }
+
+        for(int i = last - 1; i >= 0; i--){
+            for(int j = 0; j < layer[i].length; j++){
+                double b = outputs[i][j];
+                b *= (1 - b);
+                double sum = 0;
+                for(int g = 0; g < layer[i+1].length; g++){
+                    sum += layer[i+1][g].getW(j) * deltas[i+1][g];
+                }
+                deltas[i][j] = b * sum;
+            }
+        }
+        double[] inputGradients = new double[layer[0][0].weights.length];
+        for(int i = 0;i<inputGradients.length;i++){
+            for(int j = 0;j<layer[0].length;j++){
+                inputGradients[i]+=layer[0][j].weights[i]*deltas[0][j];
+            }
+            
+        }
+        return inputGradients;
+    }
+
     public void mutate(double chance, double rate){
         for(int i = 0;i<layer.length;i++){
             for(int j = 0;j<layer[i].length;j++){
@@ -300,11 +335,11 @@ public class NeuralNetwork{
     public void train(Photo p, double rate){
         train(p.input,p.ans,rate);
     }
-    
+
     public void trainHand(Photo p, double rate){
         trainHand(p.input,p.ans,rate);
     }
-    
+
     public void trainHand(ArrayList<Photo> p, double rate){
         int[] order = new int[p.size()];
         for(int i = 0;i<order.length;i++){
@@ -315,7 +350,7 @@ public class NeuralNetwork{
             trainHand(p.get(order[i]),rate);
         }
     }
-    
+
     public double avgError(double[][] inputs, double[][] targets){
         double sum = 0;
         int count = 0;
