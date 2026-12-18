@@ -5,28 +5,25 @@ import java.awt.image.*;
 import javax.imageio.*;
 public class Main{
     public static void main(String[] args) throws Exception{
-        NeuralNetwork nn = new NeuralNetwork(4);
-        nn.setAll(NeuralNetwork.ImageSize*NeuralNetwork.ImageSize*3,new int[]{256,128,64},25);
+        CNN nn = new CNN(64,8,3,3,1,2,6,128,25);
         HandDataSet train = new HandDataSet();
         train.load(new File("C:\\Users\\alexp\\HandAI\\data\\train"));
         HandDataSet test = new HandDataSet();
         test.load(new File("C:\\Users\\alexp\\HandAI\\data\\test"));
         System.out.println(train.photos.size());
-        double loss = nn.loss(test.photos);
-        System.out.println(loss);
-
-        for(int i = 0;i<7;i++){
-
-            nn.trainHand(train.photos,.01);
-            loss = nn.loss(test.photos);
-            System.out.println(loss);
+        System.out.println(nn.loss(test.photos));
+        System.out.println();
+        for(int i = 0;i<5;i++){
+            nn.train(train.photos,.01);
+            System.out.println(nn.loss(train.photos));
+            System.out.println(nn.loss(test.photos));
+            System.out.println();
         }
-        System.out.println("\n");
         for(int j = 1;j<=10;j++){
             Photo rand = test.getRandomPhoto();
             Color[][] im = (NeuralNetwork.convertToImage(NeuralNetwork.delinearlize(rand.input,NeuralNetwork.ImageSize*3,NeuralNetwork.ImageSize)));
             BufferedImage image = NeuralNetwork.convertToBufferedImage(im);
-            double[] ans = nn.calculate(rand.input);
+            double[] ans = nn.calculate(rand.input2);
 
             for(int i = 0;i<5;i++){
                 double x1 = -1;

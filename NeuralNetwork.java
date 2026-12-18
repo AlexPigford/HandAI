@@ -60,7 +60,7 @@ public class NeuralNetwork{
             for(int j = 0;j<layer[0].length;j++){
                 inputGradients[i]+=layer[0][j].weights[i]*deltas[0][j];
             }
-            
+
         }
         return inputGradients;
     }
@@ -247,6 +247,19 @@ public class NeuralNetwork{
         }
 
         return result;
+    }
+
+    public void updateWeights(double[] nums, double rate){
+        int last = layer.length - 1;
+
+        for(int i = 0; i < layer.length; i++){
+            for(int j = 0; j < layer[i].length; j++){
+                for(int g = 0; g < layer[i][j].getNW(); g++){
+                    layer[i][j].changeW(g, -WG(i, j, g, nums) * rate);
+                }
+                layer[i][j].changeB(-BG(i, j) * rate);
+            }
+        }
     }
 
     public double changeW(int i, int j,int w,double[][] inputs, double[] targets){
@@ -640,5 +653,5 @@ public class NeuralNetwork{
     public double[] calculateSoftMax(double[][] nums){
         return calculateSoftMax(linearlize(nums));
     }
-    public static int ImageSize = 32;
+    public static int ImageSize = 64;
 }

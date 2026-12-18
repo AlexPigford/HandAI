@@ -19,7 +19,7 @@ public class HandDataSet{
             }
             String name = f.getAbsolutePath();
             if(name.substring(name.length()-3).equals("xml")){
-                photos.add(new Photo(new File(name.substring(0,name.length()-3)+"jpg"),getOne(new File(name))));
+                photos.add(new Photo(new File(name.substring(0,name.length()-3)+"jpg"),getOne(new File(name)),64,64));
             }
         }
     }

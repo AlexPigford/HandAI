@@ -1,20 +1,27 @@
+import java.util.Random;
+
 public class Filter{
     int channels, size;
     double[][][] weights;
-    
+    static Random rand = new Random();
     double bias;
     public Filter(int channels, int size){
         this.channels = channels;
         this.size = size;
         weights = new double[channels][size][size];
+        double std = std();
         for(int i = 0;i<channels;i++){
             for(int j = 0;j<size;j++){
                 for(int g = 0;g<size;g++){
-                    weights[i][j][g] = Math.random()-.5;
+                    weights[i][j][g] = rand.nextGaussian()*std;
                 }
             }
         }
-        bias=Math.random()-.5;
+        bias=0;
+    }
+    
+    public double std(){
+        return Math.sqrt(2.0/(channels*size*size));
     }
     
     public double calculate(int x, int y, double[][][] nums){
